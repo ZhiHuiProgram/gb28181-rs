@@ -1,0 +1,20 @@
+[build]
+#target = "armv7-unknown-linux-gnueabihf"
+target = "armv7-unknown-linux-uclibceabihf"
+#target = "armv7-unknown-linux-musleabihf"
+
+#[target.armv7-unknown-linux-gnueabihf]
+#linker = "armv7-fullhanv3-linux-gnueabihf-gcc"
+#ar = "armv7-fullhanv3-linux-gnueabihf-ar"
+[target.armv7-unknown-linux-uclibceabihf]
+#[target.armv7-unknown-linux-musleabihf]
+linker = "arm-fhva12c-linux-uclibcgnueabihf-gcc"
+ar = "arm-fhva12c-linux-uclibcgnueabihf-ar"
+rustflags = [
+    "-C", "relocation-model=static",          # 关闭 PIE，允许链接非 -fPIC 的静态库
+    "-C", "link-arg=-mthumb-interwork",        # 允许 Thumb/ARM 混合调用（snprintf 问题）
+]
+
+[env]
+#CC = "armv7-fullhanv3-linux-gnueabihf-gcc"
+CC = "arm-fhva12c-linux-uclibcgnueabihf-gcc"
