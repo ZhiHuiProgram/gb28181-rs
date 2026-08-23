@@ -55,4 +55,14 @@ fn main() {
     bindings
         .write_to_file(out_path.join("bindings.rs"))
         .expect("无法写入 bindings.rs");
+
+    println!("cargo:rerun-if-changed=src/");
+    cbindgen::Builder::new()
+        .with_crate(manifest_dir)
+        .with_language(cbindgen::Language::C)
+        .with_include_guard("GB28181_RS_H")
+        .with_cpp_compat(true)
+        .generate()
+        .expect("cbindgen failed")
+        .write_to_file("include/gb28181_rs.h");
 }

@@ -11,8 +11,8 @@ target = "armv7-unknown-linux-uclibceabihf"
 linker = "arm-fhva12c-linux-uclibcgnueabihf-gcc"
 ar = "arm-fhva12c-linux-uclibcgnueabihf-ar"
 rustflags = [
-    "-C", "relocation-model=static",          # 关闭 PIE，允许链接非 -fPIC 的静态库
-    "-C", "link-arg=-mthumb-interwork",        # 允许 Thumb/ARM 混合调用（snprintf 问题）
+    "-C", "relocation-model=pic",              # 开启 PIC 模式
+    "-C", "link-arg=-mthumb-interwork",        # 允许 Thumb/ARM 混合调用
 ]
 
 [env]

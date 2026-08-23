@@ -1,0 +1,4 @@
+{
+  "rust-analyzer.server.path": "/home/linux/.cargo/bin/rust-analyzer"
+}
+

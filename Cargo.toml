@@ -3,9 +3,23 @@ name = "gb28181-rs"
 version = "0.1.0"
 edition = "2024"
 
+[lib]
+name = "gb28181_rs"
+path = "src/lib.rs"
+crate-type = ["cdylib", "staticlib", "rlib"]  # cdylib=.so动态库  staticlib=.a静态库
+
 [dependencies]
 anyhow = "1.0.104"
+crossbeam-channel = "0.5.16"
+encoding_rs = "0.8.35"
 libc = "0.2.189"
+object-pool = "0.6.0"
+quick-xml = "0.41.0"
+socket2 = "0.5.8"
+nix = { version = "0.31.1", features = ["fs", "dir", "time"] }
+atomic_float = "1.1.0"
+num_enum = "0.7.6"
 
 [build-dependencies]
 bindgen = "0.72.1"
+cbindgen = "0.29.4"
